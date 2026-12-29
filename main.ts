@@ -1,1 +1,3 @@
-const f=require('fs'),n=f.readdirSync('/input')[0];f.writeFileSync('/output/'+n.slice(0,-3)+'.out',(f.readFileSync('/input/'+n)+'').replace(/([^\n])([^\n])/gu,'$2$1'))
+import fs from 'fs';
+const [n] = fs.readdirSync('/input');
+fs.writeFileSync('/output/' + n.replace('.in', '.out'), fs.readFileSync('/input/' + n, 'utf8').replace(/([^\n])([^\n])/gu, '$2$1'));
