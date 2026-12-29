@@ -1,2 +1,2 @@
 const f=require('fs'),I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output';
-for(const n of f.readdirSync(I))if(n.endsWith('.in')){let t=f.readFileSync(I+'/'+n,'utf8').split('\n');t[t.length-1]===''&&t.pop();f.writeFileSync(O+'/'+n.slice(0,-3)+'.out',t.map(l=>{let r='',c=[...l];for(let i=0;i<c.length;i+=2)r+=i+1<c.length?c[i+1]+c[i]:c[i];return r}).join('\n')+(t.length?'\n':''),'utf8');}
+for(const n of f.readdirSync(I))if(n.endsWith('.in')){let t=f.readFileSync(I+'/'+n,'utf8').split('\n');t[t.length-1]===''&&t.pop();f.writeFileSync(O+'/'+n.slice(0,-3)+'.out',t.map(l=>{let r='',c=[...l];for(let i=0;i<c.length;)r+=i+1<c.length?c[i+1]+c[i]:c[i],i+=2;return r}).join('\n')+(t.length?'\n':''),'utf8');}
